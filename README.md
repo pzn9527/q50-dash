@@ -3,7 +3,12 @@
 英菲尼迪 Q50（V37）原厂 InTouch 下屏油温水温表 · **PZN**  
 A retro-style oil and coolant temperature display for the original Infiniti Q50 dual-screen system.
 
-**[下载 Q50 Dash 1.5.12 · Download ZIP](https://github.com/pzn9527/q50-dash/releases/download/v1.5.12/Q50_Dash_1.5.12.zip)**　·　[版本说明 / Release notes](https://github.com/pzn9527/q50-dash/releases/tag/v1.5.12)　·　[English](#english)
+[English](#english) · [所有版本 / Releases](https://github.com/pzn9527/q50-dash/releases)
+
+| 版本 / Version | 下载 / Download | 适合谁 / When to choose it |
+| --- | --- | --- |
+| [1.5.14 公开测试版 / Pre-release](https://github.com/pzn9527/q50-dash/releases/tag/v1.5.14) | **[1.5.14 ZIP](https://github.com/pzn9527/q50-dash/releases/download/v1.5.14/Q50_Dash_1.5.14.zip)** | 排查温度显示慢或中断。已通过离线测试，尚待实车验证。<br>Diagnostics for delayed or missing readings. Offline checks passed. In-car testing is pending. |
+| [1.5.12 正式版 / Stable](https://github.com/pzn9527/q50-dash/releases/tag/v1.5.12) | **[1.5.12 ZIP](https://github.com/pzn9527/q50-dash/releases/download/v1.5.12/Q50_Dash_1.5.12.zip)** | 日常查看油温和水温。2014 款 Q50 2.0t 已确认油温可显示。<br>Oil temperature display confirmed on a 2014 Q50 2.0t. |
 
 | 日间 · Day | 夜间 · Night |
 | :---: | :---: |
@@ -15,7 +20,15 @@ A retro-style oil and coolant temperature display for the original Infiniti Q50 
 
 水温上来以后，机油还要多久才热？这块表最初是为我的 2014 款进口 Q50 2.0t 做的。右边的大表看机油温度，左边看水温。昼夜配色跟随车机。应用只在前台采集数据。
 
-### 1.5.12 更新了什么
+### 1.5.14 如何排查油温显示慢
+
+停车后打开 **本次行程 → 应用设置 → 运行诊断**。每次进入前台都会开始一条新记录。诊断码会记录首次收到油温、水温信号的时间，以及读数首次可用的时间，方便区分信号晚到和数据校验等待。
+
+- **查看一次启动**　选中对应记录，点「诊断码」即可拍下摘要。若需查看逐条数据，提前点「预约下次明细」，下一次进入前台后开始记录，最多一小时或 3 MiB。
+- **导出到 U 盘**　保留盘根目录的 `Q50USB.TXT`，停车后点「结束明细」（如正在记录），再点「导出 U 盘」。看到「已校验」后取回 `Q50LOG` 里的 ZIP。日志保存在本机，按近 30 天管理，受空间、条数和车机日期影响。分享前请检查时间和车辆读数。
+- **信号中断**　油温和水温独立重试，每路中断后最多重试三次。快速切回应用时可能需要等待。首次数值出现的速度仍取决于车机回传和数据校验。
+
+### 1.5.12 油温显示修复
 
 有些车机能正常显示水温，油温却一直是横杠。这次调整了对采样时间的判断，已在我的 2014 款 Q50 2.0t 上确认油温恢复显示。部分车机回传的时间戳不规范，程序会在连续收到符合条件的数据后显示油温。无法确认采样时间的读数不写入曲线和峰值。
 
@@ -32,10 +45,10 @@ A retro-style oil and coolant temperature display for the original Infiniti Q50 
 
 ### 怎么装
 
-1. 下载上面的 `Q50_Dash_1.5.12.zip` 并解压。先读 `上车操作.txt`，只把 `Q50V1512.epk` 复制到 FAT32 U 盘根目录，安全弹出。GitHub 的 `Source code` 压缩包只有说明和预览图。
+1. 从上表选一个 ZIP 并解压，先读 `上车操作.txt`。将所选版本的文件复制到 FAT32 U 盘根目录，再安全弹出。1.5.14 复制 `Q50V1514.epk` 和 `Q50USB.TXT`，1.5.12 只复制 `Q50V1512.epk`。GitHub 自动生成的 `Source code` 压缩包只有说明和预览图。
 2. 车辆停稳挂 P 挡，拉好驻车制动，保持供电稳定。等车机加载完成，再接入 USB 数据口。
-3. 下屏 **MENU → 应用程序库 → 应用程序库设置 → 通过 USB 安装应用程序**，选择 **Q50 Dash 1.5.12**。已有旧版请选择「更新」，保留原有数据。如遇签名冲突或提示必须卸载，请先取消。安装期间请勿拔盘或断电。
-4. 停车时打开应用，点 **本次行程 → 应用设置**，在左上角核对 **1.5.12 / PZN**。找不到 USB 安装入口时请先确认车机版本。
+3. 下屏 **MENU → 应用程序库 → 应用程序库设置 → 通过 USB 安装应用程序**，确认 **Q50 Dash** 和所选版本号。已有旧版请选择「更新」，保留原有数据。如遇签名冲突或提示必须卸载，请先取消。安装期间请勿拔盘或断电。
+4. 停车时打开应用，点 **本次行程 → 应用设置**，在左上角核对版本号和 **PZN**。找不到 USB 安装入口时请先确认车机版本。
 
 ### 开机自动启动
 
@@ -66,10 +79,16 @@ Q50 Dash puts engine oil temperature in the large dial on the right and coolant 
 
 Designed around a 2014 Q50 2.0t with the original dual-screen InTouch system. The head unit must support USB app installation. You can select the 2.0t (M274) or 3.7 (VQ37VHR) label manually. Available signals vary by vehicle, market and firmware. The 3.7 still needs in-car verification. The app interface is in Chinese.
 
-1. Download and extract **Q50_Dash_1.5.12.zip**. Copy only **Q50V1512.epk** to the root of a FAT32 USB drive and eject it safely. The automatic “Source code” archives contain documentation and previews only.
+1. Extract one ZIP from the table above. For 1.5.14, copy **Q50V1514.epk** and **Q50USB.TXT** to the root of a FAT32 USB drive. For 1.5.12, copy **Q50V1512.epk** alone. Eject the drive safely. The automatic “Source code” archives contain documentation and previews only.
 2. Park, shift to P and apply the parking brake. Keep power stable. Once InTouch finishes loading, connect the drive to a USB data port.
-3. On the lower screen, open **MENU → App Garage → App Garage Settings → Install Apps via USB**. Labels may vary. Select **Q50 Dash 1.5.12**. Choose **Update** to keep existing records. Cancel if asked to uninstall or if the signature does not match. Keep the drive connected and power on until installation finishes.
-4. While parked, tap **本次行程 → 应用设置** (Trip → Settings) and check for **1.5.12 / PZN** at the top left. Please include the model year, engine, market and head unit version in [compatibility reports](https://github.com/pzn9527/q50-dash/issues).
+3. On the lower screen, open **MENU → App Garage → App Garage Settings → Install Apps via USB**. Labels may vary. Select **Q50 Dash** and check the version. Choose **Update** to keep existing records. Cancel if asked to uninstall or if the signature does not match. Keep the drive connected and power on until installation finishes.
+4. While parked, tap **本次行程 → 应用设置** (Trip → Settings) and check the version next to **PZN** at the top left. Please include the model year, engine, market and head unit version in [compatibility reports](https://github.com/pzn9527/q50-dash/issues).
+
+### 1.5.14 diagnostics
+
+While parked, open **本次行程 → 应用设置 → 运行诊断** (Trip → Settings → Diagnostics). Each foreground session has its own QR summary. Compare the time of the first incoming signal with the time the reading first became usable. Oil and coolant retry independently, up to three times per interruption. Returning quickly to the app can introduce a wait.
+
+Tap **诊断码** for the selected summary or **预约下次明细** to log samples during the next foreground session, up to one hour or 3 MiB. Keep **Q50USB.TXT** in the drive root for USB export. Once parked, tap **结束明细** if recording, then **导出 U 盘**. Wait for **已校验** and find the ZIP in **Q50LOG**. Local logs target 30 days, subject to storage, record limits and the head unit clock. Review timestamps and readings before sharing. Nothing uploads automatically.
 
 ### What changed in 1.5.12
 
@@ -92,6 +111,8 @@ Oil temperature is displaying again on a 2014 Q50 2.0t that previously showed on
 ## SHA-256
 
 ```text
+dadfb4f52543a159a2443702da0e3f6b04b0a66c56497f59cc18143fb629a6b1  Q50_Dash_1.5.14.zip
+c7101037ec7ae6a78d4ceff2f04e259d6d95aade52fce4a267a462b374678ef0  Q50V1514.epk
 9890c42db29e89c4609fc4e93745ce07441b036c03bd9be4c243a7a2ef0d8326  Q50_Dash_1.5.12.zip
 418fd17b4fb1bd01df4f23ccfb576b4d4492e63f7159d38606a1186ab4972ad5  Q50V1512.epk
 ```
