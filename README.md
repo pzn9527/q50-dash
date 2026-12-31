@@ -1,23 +1,29 @@
-# Q50 Dash 2.0.8 · 英菲尼迪 Q50 双温仪表
+# Q50 Dash 2.0.12 · 英菲尼迪 Q50 双温仪表
 
 英菲尼迪 Q50（V37）原厂 InTouch 下屏机油温度与冷却液温度表 · **PZN**  
 Oil and coolant temperatures on the original Infiniti Q50 dual-screen InTouch system. [English guide](#english)
 
-**[下载正式版 ZIP · Download Q50_Dash_2.0.8.zip](https://github.com/pzn9527/q50-dash/releases/download/v2.0.8/Q50_Dash_2.0.8.zip)**　[发布说明 · Release notes](https://github.com/pzn9527/q50-dash/releases/tag/v2.0.8)
+**[下载正式版 ZIP · Download Q50_Dash_2.0.12.zip](https://github.com/pzn9527/q50-dash/releases/download/v2.0.12/Q50_Dash_2.0.12.zip)**　[发布说明 · Release notes](https://github.com/pzn9527/q50-dash/releases/tag/v2.0.12)
 
 | 日间 · Day | 夜间 · Night |
 | :---: | :---: |
 | ![富士纸本日间双温表](day.png) | ![全车光幕夜间双温表](night.png) |
 
-*图中为 2.0.8 模拟器画面，读数仅作演示。All screenshots use simulated readings.*
+*配图沿用 2.0.8 模拟器，读数仅作演示。Screenshots from 2.0.8 use simulated readings.*
 
 水温上来以后，机油还要多久才热？我为自己的 2014 款进口 Q50 2.0t 做了这块表。右侧大数字看油温，左侧看水温。首页的标轴 Q50 用七十年代双色网点版画表现，昼夜配色跟随车机。
 
-## 2.0.8 有什么变化
+## 2.0.12 更新
+
+- **精简日志**　取消预约详细采集。应用进入前台时保存一次运行摘要，此后每 60 秒保存一次，切出时补存。原有摘要和二维码继续可用。温度采样、曲线与暖机记录频率不变。
+- **启动与恢复**　仪表窗口实际获得焦点后才算打开。启动途中被打断时可继续等待，主动退出后取消本轮补启动。灯光信号首次注册失败后会随常规检查重试。
+- **双温显示**　修复短暂停顿后油温先于水温回传时可能出现的闪断。读数确认过程中保持原有降温回差，温变标记与曲线按同一时间定位。
+- **提醒更醒目**　偏高时常亮实底黑字。过高时标题明暗交替，数字保持常亮。夜间石墨山道的弯道和护栏更清楚。
+
+## 仪表与外观
 
 - **昼夜分开选图**　右下齿轮 → 首页外观。日间可选富士纸本、朱红方格、浅蓝橙弯和盐海。夜间可选经典绿、石墨山道、耐力夜赛和全车光幕。点图固定，或点下方「日间轮换」「夜间轮换」分别轮换。八条赛道独立轮换，标记随可用行程里程变化。光幕中的机械结构仅作视觉示意。
 - **双温读数**　右侧 OIL-TEMP 是机油温度，左侧 W-TEMP 是冷却液温度。正常水温日间深蓝、夜间浅灰绿，图标、数字、实心刻度和光标同色。夜间油温保留琥珀金。温度偏高或过高时优先显示警示。油温表刻度止于 140°C，超出刻度后仍显示通过校验的数字。
-- **开机补启动**　兼容另一组车速和挡位时间标记。重试时保留连续回传，短暂失去焦点后可以继续累计有效显示时间。原厂车机自行打开和应用补启动都可能显示仪表。
 
 | 日间外观 · Day themes | 夜间外观 · Night themes |
 | :---: | :---: |
@@ -25,14 +31,14 @@ Oil and coolant temperatures on the original Infiniti Q50 dual-screen InTouch sy
 | **仪表设置 · Settings** | **水温警示示例 · Coolant warning** |
 | ![设置与补启动开关](settings.png) | ![模拟冷却液温度过高](alerts.png) |
 
-**验证范围**　已在 Android 2.3.3 模拟器从 2.0.7 覆盖升级。回放十段 2.0t 车速和挡位记录时，九段发起显示请求，一段只有 1.85 秒，未达到确认条件。回放只能检验程序的判断，无法推算实车启动率。2.0.8 尚待装车验证，3.7L 及其他车机的兼容性待确认。
+**验证范围**　在 Android 2.3.3 模拟器上从 2.0.8 经 2.0.11 覆盖升级至 2.0.12。两段 2.0t 长途记录回放中，双温首次显示后均未中断。2.0.12 尚待实车验证，3.7L 及其他车机的兼容性待确认。
 
 ## 安装与更新
 
-1. 先确认原厂下屏有「通过 USB 安装应用程序」。下载上面的 **Q50_Dash_2.0.8.zip** 并解压。将 `Q50V208.epk` 和 `Q50USB.TXT` 放到 FAT32 U 盘根目录，只留一份 Dash 安装包。无需另装采集程序。GitHub 自动生成的 Source code 压缩包只含说明和预览图。
-2. 停稳挂 P 挡，启用驻车制动并保持供电稳定。车机加载完成后插入 U 盘，下屏选择 **MENU → 应用程序库 → 应用程序库设置 → 通过 USB 安装应用程序 → Q50 Dash 2.0.8**。
+1. 先确认原厂下屏有「通过 USB 安装应用程序」。下载上面的 **Q50_Dash_2.0.12.zip** 并解压。将 `Q50V2012.epk` 和 `Q50USB.TXT` 放到 FAT32 U 盘根目录，只留一份 Dash 安装包。无需另装采集程序。GitHub 自动生成的 Source code 压缩包只含说明和预览图。
+2. 停稳挂 P 挡，启用驻车制动并保持供电稳定。车机加载完成后插入 U 盘，下屏选择 **MENU → 应用程序库 → 应用程序库设置 → 通过 USB 安装应用程序 → Q50 Dash 2.0.12**。
 3. 同签名旧版请选择「更新」。若提示卸载、清除数据或签名冲突，请取消。安装完成前不要拔盘或断电。
-4. 手动打开一次，点右下角齿轮进入 **仪表设置**，核对 **2.0.8 / PZN**、发动机型号和「开机补启动」。车机可能缓存旧图标名称。若应用时间与手机不同，可在「时间校准」对时，原车时钟保持原样。
+4. 手动打开一次，点右下角齿轮进入 **仪表设置**，核对 **2.0.12 / PZN**、发动机型号和「开机补启动」。车机可能缓存旧图标名称。若应用时间与手机不同，可在「时间校准」对时，原车时钟保持原样。
 
 ## 温度提醒
 
@@ -54,15 +60,17 @@ Oil and coolant temperatures on the original Infiniti Q50 dual-screen InTouch sy
 
 **偶尔没有自动打开时**，停车后点 **齿轮 → 运行状态 → 高级工具 → 启动记录**。此处按车机系统原时显示最近三次开机通知。收到通知约 5 秒后开始检查，最多观察至通知后 330 秒，条件满足时申请显示一次。休眠唤醒可能没有开机通知。连续三次请求未确认显示会保护性停用，请先检查记录和开关。
 
+**运行摘要**　车机日期正常时按最近 30 天管理，摘要归档最多 600 份、48 MiB。旧版明细文件保留，新版不再读写。突然断电可能丢失上次保存后的摘要。
+
 持续缺少读数时，停车后点 **右下角齿轮 → 运行状态** 查看摘要或拍摄二维码。可在 [Issues](https://github.com/pzn9527/q50-dash/issues) 写明年款、发动机、地区、车机版本和现象。请勿公开含个人信息的诊断记录。
 
 ## English
 
-**[Download the 2.0.8 installer](https://github.com/pzn9527/q50-dash/releases/download/v2.0.8/Q50_Dash_2.0.8.zip)** for factory dual-screen InTouch units that support USB app installation. The app interface is in Simplified Chinese. The ZIP includes a bilingual guide.
+**[Download the 2.0.12 installer](https://github.com/pzn9527/q50-dash/releases/download/v2.0.12/Q50_Dash_2.0.12.zip)** for factory dual-screen InTouch units that support USB app installation. The app interface is in Simplified Chinese. The ZIP includes a bilingual guide.
 
-1. Extract the ZIP. Copy `Q50V208.epk` and `Q50USB.TXT` to the root of a FAT32 USB drive. Keep one Dash installer. No separate recorder is required.
+1. Extract the ZIP. Copy `Q50V2012.epk` and `Q50USB.TXT` to the root of a FAT32 USB drive. Keep one Dash installer. No separate recorder is required.
 2. Park in P, apply the parking brake and maintain stable power. On the lower screen choose **MENU → App Garage → App Garage Settings → Install Apps from USB**. Update in place if offered. Cancel on a signature conflict or a request to uninstall or erase data. Leave the drive connected until installation finishes.
-3. Open the bottom-right gear and check **2.0.8 / PZN** and the engine type. Choose M274 for the 2.0t or VQ37 for the 3.7L. Clock correction is optional and affects the app only.
+3. Open the bottom-right gear and check **2.0.12 / PZN** and the engine type. Choose M274 for the 2.0t or VQ37 for the 3.7L. Clock correction is optional and affects the app only.
 
 **Using the gauges**　OIL-TEMP shows engine oil temperature. W-TEMP shows coolant temperature. At night, normal oil readings are amber and coolant readings are pale grey-green. Watch for the warning text. The scale ends at 140°C, but valid readings above the scale still appear as digits. The table above lists the app's temperature thresholds in °C. Always follow the factory instruments, warnings and owner's manual. Use the controls only while parked.
 
@@ -70,13 +78,15 @@ Oil and coolant temperatures on the original Infiniti Q50 dual-screen InTouch sy
 
 **Appearance**　Open the gear → 首页外观. Choose one of four daytime designs and one of four night designs, or shuffle each group independently. Eight circuits rotate separately. The night scan illustrates the vehicle's internal layout.
 
-**Startup**　Check the 开机补启动 switch in Settings. The fallback recognizes an additional pair of vehicle timestamps and keeps valid incoming signals across retries. The system may not send a boot notification after sleep. While parked, open 运行状态 → 高级工具 → 启动记录 to review the last three boot notifications. Three consecutive unconfirmed attempts can disable the fallback.
+**Startup**　Check the 开机补启动 switch in Settings. The app now checks that the window actually received focus. Closing the app cancels the pending launch for that boot. The system may not send a boot notification after sleep. While parked, open 运行状态 → 高级工具 → 启动记录 to review the last three boot notifications. Three consecutive unconfirmed attempts can disable the fallback.
 
-**Testing**　Upgraded from 2.0.7 in an Android 2.3.3 emulator. Nine of ten recorded 2.0t signal sequences triggered a display request. One was too short to confirm. These results do not measure the in-car startup rate. Version 2.0.8 has not yet been tested in a car. Compatibility with the 3.7L and other head units remains unconfirmed.
+**Diagnostics**　Scheduled detailed recording has been removed. The app saves local session summaries on entry, once per minute in the foreground and again on pause. Open 运行状态 → 摘要二维码 to share a summary. Temperature sampling, chart and warm-up recording rates are unchanged. A sudden loss of power may discard the last unsaved interval.
+
+**Testing**　The upgrade from 2.0.8 through 2.0.11 to 2.0.12 passed on an Android 2.3.3 emulator. Both temperatures stayed visible after the first readings in two recorded 2.0t trip replays. In-car verification of 2.0.12 and compatibility with the 3.7L remain pending.
 
 ## 文件校验 · SHA-256
 
 ```text
-5c2fa1433b72453e254beac0adb8476632f4b54a7e0d3cbf76d3a5d14ff05a59  Q50_Dash_2.0.8.zip
-29126e634c4bf59a158063307d4a307b4f6205f504d5ba384fd6455d85cf1ddc  Q50V208.epk
+5c821af5bfc9be72ff10b4329e653d1c4ce77bcf279b22e7e7bff82414da2ac3  Q50_Dash_2.0.12.zip
+51c7767b2ea0cc2cb0478289cbb7b0f4df865edab14cd1c52f6ae31f9c47b553  Q50V2012.epk
 ```
